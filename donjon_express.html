@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Donjon Express — Passages Dofus</title>
+<style>
+:root{--bg:#0b0b12;--panel:#141421;--panel2:#1b1a2b;--gold:#e9bd63;--purple:#9a78ff;--muted:#a9a6ba;--line:#2b293d;--white:#f7f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#241b3e 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.55 Inter,system-ui,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#0b0b12d9;position:sticky;top:0;backdrop-filter:blur(14px);z-index:5}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.8px;font-size:20px}.brand span{color:var(--gold)}.links{display:flex;gap:25px;color:var(--muted);font-size:14px}.links a:hover{color:var(--gold)}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;background:linear-gradient(120deg,var(--gold),#f5d99c);color:#21180a}.btn.secondary{background:#262238;color:var(--white);border:1px solid #403958}
+.hero{padding:78px 0 62px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.04;margin:15px 0 20px;letter-spacing:-2px}.hero p{color:var(--muted);max-width:590px;font-size:17px}.hero-card{background:linear-gradient(145deg,#211b36,#13131f);border:1px solid #403653;border-radius:22px;padding:28px;box-shadow:0 25px 70px #0008}.hero-card .big{font-size:42px;font-weight:900;color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.stat{background:#ffffff08;padding:14px;border-radius:12px}.stat b{display:block;font-size:20px}.stat small{color:var(--muted)}
+section{padding:38px 0 58px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}h2{font-size:30px;margin:0} .muted{color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.filters input,.filters select,.field input,.field select,.field textarea{background:#11111c;border:1px solid var(--line);color:var(--white);padding:12px 13px;border-radius:10px;outline:none}.filters input{min-width:230px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(150deg,#191827,#12121d);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#7760ae}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#32264a;color:#cbbaff;font-size:11px;font-weight:800}.card h3{margin:13px 0 4px;font-size:19px}.price{color:var(--gold);font-size:23px;font-weight:900;margin:14px 0}.card-foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{padding:22px;border:1px solid var(--line);border-radius:15px;background:#11111b}.num{color:var(--gold);font-weight:900;font-size:13px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.notice{padding:13px 15px;border:1px solid #66512e;background:#2a2113;border-radius:10px;color:#e8d5ae;font-size:13px;margin-top:18px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(520px,100%);background:#171625;border:1px solid #51436c;border-radius:18px;padding:24px;max-height:90vh;overflow:auto}.dialog-head{display:flex;justify-content:space-between;align-items:center}.x{background:none;color:white;border:0;font-size:25px;cursor:pointer}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;color:#c7c2d6}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:80px;resize:vertical}.success{display:none;background:#173322;border:1px solid #326b48;color:#b9f2cb;padding:12px;border-radius:10px;margin-top:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:repeat(2,1fr)}.links{display:none}}
+@media(max-width:560px){.grid,.steps{grid-template-columns:1fr}.wrap{padding:0 17px}.stats{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="#">DONJON <span>EXPRESS</span></a><div class="links"><a href="#services">Donjons</a><a href="#fonctionnement">Fonctionnement</a><a href="#contact">Contact</a></div><button class="btn" onclick="openModal('Demande de passage')">Réserver un passage</button></nav></div></header>
+<main>
+<div class="wrap">
+<section class="hero">
+<div><div class="eyebrow">La plateforme de passages Dofus</div><h1>Vos donjons.<br><span style="color:var(--gold)">Votre progression.</span></h1><p>Trouvez un passeur, consultez les tarifs en kamas et demandez votre passage en quelques clics. Un service clair, rapide et organisé pour les aventuriers des Douze.</p><button class="btn" onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">Découvrir les services</button> <button class="btn secondary" onclick="openModal('Devenir passeur')">Devenir passeur</button></div>
+<div class="hero-card"><div class="eyebrow">DONJON EXPRESS</div><div class="big">GO PLUS LOIN.</div><p class="muted">Une interface simple pour mettre en relation joueurs et passeurs.</p><div class="stats"><div class="stat"><b>24/7</b><small>Demandes en ligne</small></div><div class="stat"><b>Kamas</b><small>Tarifs affichés</small></div><div class="stat"><b>100%</b><small>Communauté Dofus</small></div></div></div>
+</section>
+<section id="services"><div class="section-head"><div><div class="eyebrow">Catalogue</div><h2>Passages disponibles</h2><div class="muted">Exemples de prestations — tarifs à confirmer avec le passeur.</div></div></div>
+<div class="filters"><input id="search" placeholder="Rechercher un donjon…" oninput="render()"><select id="cat" onchange="render()"><option value="">Toutes les catégories</option><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select><select id="sort" onchange="render()"><option value="default">Tri recommandé</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
+<div class="grid" id="cards"></div>
+<div class="notice">Les prix affichés sont des exemples de démonstration, pas des offres confirmées. Vérifiez toujours le serveur, la version du jeu, les conditions et le prix final avec le passeur.</div>
+</section>
+<section id="fonctionnement"><div class="section-head"><div><div class="eyebrow">Simple et rapide</div><h2>Comment ça marche ?</h2></div></div><div class="steps"><div class="step"><div class="num">ÉTAPE 01</div><h3>Choisissez un donjon</h3><p class="muted">Parcourez le catalogue et repérez le passage adapté à votre progression.</p></div><div class="step"><div class="num">ÉTAPE 02</div><h3>Envoyez votre demande</h3><p class="muted">Indiquez votre pseudo, serveur et disponibilités pour être recontacté.</p></div><div class="step"><div class="num">ÉTAPE 03</div><h3>Confirmez avec le passeur</h3><p class="muted">Validez les modalités directement avec le prestataire avant tout paiement.</p></div></div></section>
+<section id="contact"><div class="section-head"><div><div class="eyebrow">Communauté</div><h2>Vous êtes passeur ?</h2><p class="muted">Proposez vos services et recevez des demandes de joueurs.</p></div><button class="btn" onclick="openModal('Inscription passeur')">Proposer mes services</button></div></section>
+</div></main>
+<footer><div class="wrap">© 2026 Donjon Express · Projet indépendant non affilié à Ankama. Dofus est une marque de son propriétaire.</div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Demande</h2><button class="x" onclick="closeModal()">×</button></div><p class="muted">Remplissez les informations. Cette démonstration ne transmet pas encore la demande à un serveur.</p>
+<form id="requestForm" onsubmit="submitForm(event)"><div class="field"><label>Votre pseudo en jeu</label><input required placeholder="Pseudo Dofus"></div><div class="field"><label>Serveur</label><input required placeholder="Nom du serveur"></div><div class="field"><label>Donjon / service souhaité</label><input id="chosen" required placeholder="Nom du donjon"></div><div class="field"><label>Votre budget (kamas)</label><input type="number" min="0" placeholder="Ex. 1 000 000"></div><div class="field"><label>Contact (Discord, par exemple)</label><input required placeholder="Votre identifiant"></div><div class="field"><label>Message / disponibilités</label><textarea placeholder="Précisez vos disponibilités et conditions…"></textarea></div><button class="btn" type="submit">Valider la demande</button><div class="success" id="success">Demande préparée ! Dans cette maquette, rien n’a été envoyé. Ajoutez un backend pour recevoir les demandes.</div></form></div></div>
+<script>
+const services=[
+{name:"Bouftou Royal",cat:"Débutant",price:150000,desc:"Passage découverte · équipe à confirmer"},
+{name:"Blop Multicolore Royal",cat:"Débutant",price:250000,desc:"Passage classique · conditions à définir"},
+{name:"Dragon Cochon",cat:"Intermédiaire",price:500000,desc:"Passage accompagné · selon disponibilité"},
+{name:"Caverne du Meulou",cat:"Intermédiaire",price:650000,desc:"Passage donjon · tarif indicatif"},
+{name:"Comte Harebourg",cat:"Avancé",price:1500000,desc:"Passage difficile · prérequis à confirmer"},
+{name:"Dantinéa",cat:"Avancé",price:1800000,desc:"Passage avancé · organisation nécessaire"}
+];
+const fmt=n=>new Intl.NumberFormat('fr-FR').format(n);
+function render(){let q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('cat').value,s=document.getElementById('sort').value;let arr=services.filter(x=>x.name.toLowerCase().includes(q)&&(!c||x.cat===c));if(s==='asc')arr.sort((a,b)=>a.price-b.price);if(s==='desc')arr.sort((a,b)=>b.price-a.price);document.getElementById('cards').innerHTML=arr.map(x=>`<article class="card"><span class="tag">${x.cat}</span><h3>${x.name}</h3><div class="muted">${x.desc}</div><div class="price">${fmt(x.price)} <small style="font-size:12px">Kamas*</small></div><div class="card-foot"><span>Tarif indicatif</span><button class="btn secondary" onclick="openModal('${x.name.replace(/'/g,"\\'")}')">Demander</button></div></article>`).join('')||'<p class="muted">Aucun donjon trouvé.</p>'}
+function openModal(name){document.getElementById('modalTitle').textContent=name;document.getElementById('chosen').value=name==='Demande de passage'?'':name;document.getElementById('success').style.display='none';document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function submitForm(e){e.preventDefault();document.getElementById('success').style.display='block'}
+render();
+</script>
+</body></html>
